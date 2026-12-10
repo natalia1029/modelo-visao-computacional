@@ -6,15 +6,18 @@ import pandas as pd
 import pytesseract
 from PIL import ImageOps
 from xgboost import XGBClassifier
+import os
+
+
 
 CLASSES = ["DOCS BRASILEIROS", "DOCS ESTRANGEIROS", "DOCS INVALIDOS"]
 
-# No Windows o Tesseract normalmente não está no PATH
-if shutil.which("tesseract") is None:
-    pytesseract.pytesseract.tesseract_cmd = (
-        r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-    )
 
+_win = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+if os.name == "nt" and os.path.exists(_win):
+    pytesseract.pytesseract.tesseract_cmd = _win
+elif shutil.which("tesseract"):
+    pytesseract.pytesseract.tesseract_cmd = shutil.which("tesseract")
 
 def corrigir_orientacao(imagem):
     """Mesma lógica do notebook do OCR: EXIF + detecção de rotação (OSD)."""
