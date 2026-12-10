@@ -3,3 +3,6 @@ matplotlib
 Pillow
 tensorflow
 scikit-learn
+fastapi
+uvicorn
+python-multipart
